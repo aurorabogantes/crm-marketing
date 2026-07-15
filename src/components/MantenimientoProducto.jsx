@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { productosActuales } from '../data/mockData';
 import CrearProducto from './CrearProducto';
 import './MantenimientoProducto.css';
@@ -10,6 +10,35 @@ export default function MantenimientoProducto({ onNavegar }) {
   const [filtroCategoria, setFiltroCategoria] = useState('Todas');
   const [vista, setVista] = useState('lista'); // 'lista' | 'crear' | 'editar'
   const [productoEditar, setProductoEditar] = useState(null);
+
+  const [tasasCambio, setTasasCambio] = useState({});
+  const [listaMonedas, setListaMonedas] = useState([]);
+  const [monedaSeleccionada, setMonedaSeleccionada] = useState('USD');
+  const [cargandoTasas, setCargandoTasas] = useState(true);
+
+  const UNIRATE_KEY = 'XL89LFgeWPhfIwgPt0z3KEeZjile4bIebTJajctKWSyJ5UifiP0SZcOrNNJl7JpG';
+
+  useEffect(() => {
+    Promise.all([
+      fetch(`https://api.unirateapi.com/api/currencies?api_key=${UNIRATE_KEY}`)
+        .then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
+      fetch(`https://api.unirateapi.com/api/rates?api_key=${UNIRATE_KEY}&from=USD`)
+        .then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
+    ])
+      .then(([cData, rData]) => {
+        setListaMonedas(cData.currencies || []);
+        setTasasCambio(rData.rates || {});
+        setCargandoTasas(false);
+      })
+      .catch(() => setCargandoTasas(false));
+  }, []);
+
+  const convertirPrecio = (precioUSD) => {
+    if (monedaSeleccionada === 'USD') return `$${precioUSD.toFixed(2)}`;
+    const tasa = tasasCambio[monedaSeleccionada];
+    if (!tasa) return `$${precioUSD.toFixed(2)}`;
+    return `${(precioUSD * tasa).toLocaleString('es-AR', { maximumFractionDigits: 2 })} ${monedaSeleccionada}`;
+  };
 
   const categorias = ['Todas', ...new Set(productos.map((p) => p.categoria))];
 
@@ -165,6 +194,20 @@ export default function MantenimientoProducto({ onNavegar }) {
             ))}
           </div>
         </div>
+        <div className="prod-filtro-grupo">
+          <label className="prod-filtro-label">Moneda</label>
+          <select
+            className="prod-moneda-selector"
+            value={monedaSeleccionada}
+            onChange={(e) => setMonedaSeleccionada(e.target.value)}
+            disabled={cargandoTasas}
+          >
+            {cargandoTasas
+              ? <option>Cargando...</option>
+              : listaMonedas.map((m) => <option key={m} value={m}>{m}</option>)
+            }
+          </select>
+        </div>
       </div>
 
       {/* Tabla */}
@@ -208,7 +251,7 @@ export default function MantenimientoProducto({ onNavegar }) {
                     </span>
                   </td>
                   <td className="prod-precio-cell">
-                    ${p.precio.toFixed(2)}
+                    {convertirPrecio(p.precio)}
                   </td>
                   <td className={`prod-stock-cell ${p.stock <= 10 ? 'stock-bajo' : ''}`}>
                     {p.stock === 999 ? '∞' : p.stock}

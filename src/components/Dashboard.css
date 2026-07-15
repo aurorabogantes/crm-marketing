@@ -361,3 +361,27 @@
   background: #f0f0ff;
   color: #6366f1;
 }
+
+/* ===== Selector de moneda (Ventas del Mes) ===== */
+.moneda-selector {
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.78rem;
+  color: #374151;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  max-width: 100%;
+}
+
+.moneda-selector:focus {
+  border-color: #6366f1;
+}
+
+.moneda-selector:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

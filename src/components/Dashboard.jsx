@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { estadisticasDashboard, actividadReciente, usuarioSesion } from '../data/mockData';
 import './Dashboard.css';
 
@@ -46,7 +46,36 @@ const tarjetas = [
 export default function Dashboard({ onNavegar }) {
   const [seccionActiva, setSeccionActiva] = useState('dashboard');
   const [menuColapsado, setMenuColapsado] = useState(false);
+  const [tasasCambio, setTasasCambio] = useState({});
+  const [listaMonedas, setListaMonedas] = useState([]);
+  const [monedaSeleccionada, setMonedaSeleccionada] = useState('USD');
+  const [cargandoTasas, setCargandoTasas] = useState(true);
   const stats = estadisticasDashboard;
+
+  const UNIRATE_KEY = 'XL89LFgeWPhfIwgPt0z3KEeZjile4bIebTJajctKWSyJ5UifiP0SZcOrNNJl7JpG';
+
+  useEffect(() => {
+    Promise.all([
+      fetch(`https://api.unirateapi.com/api/currencies?api_key=${UNIRATE_KEY}`)
+        .then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
+      fetch(`https://api.unirateapi.com/api/rates?api_key=${UNIRATE_KEY}&from=USD`)
+        .then((r) => { if (!r.ok) throw new Error(); return r.json(); }),
+    ])
+      .then(([cData, rData]) => {
+        setListaMonedas(cData.currencies || []);
+        setTasasCambio(rData.rates || {});
+        setCargandoTasas(false);
+      })
+      .catch(() => setCargandoTasas(false));
+  }, []);
+
+  const ventasConvertidas = () => {
+    const base = stats.ventasMes;
+    if (monedaSeleccionada === 'USD') return `$${base.toLocaleString('es-AR')} USD`;
+    const tasa = tasasCambio[monedaSeleccionada];
+    if (!tasa) return `$${base.toLocaleString('es-AR')} USD`;
+    return `${(base * tasa).toLocaleString('es-AR', { maximumFractionDigits: 0 })} ${monedaSeleccionada}`;
+  };
 
   const handleMenu = (id) => {
     setSeccionActiva(id);
@@ -128,12 +157,28 @@ export default function Dashboard({ onNavegar }) {
           {tarjetas.map((t) => {
             const crec = t.crecimiento(stats);
             const positivo = crec >= 0;
+            const esVentas = t.titulo === 'Ventas del Mes';
             return (
               <div key={t.titulo} className={`stat-card color-${t.color}`}>
                 <div className="stat-icono">{t.icono}</div>
                 <div className="stat-info">
                   <span className="stat-titulo">{t.titulo}</span>
-                  <span className="stat-valor">{t.valor(stats)}</span>
+                  <span className="stat-valor">
+                    {esVentas ? ventasConvertidas() : t.valor(stats)}
+                  </span>
+                  {esVentas && (
+                    <select
+                      className="moneda-selector"
+                      value={monedaSeleccionada}
+                      onChange={(e) => setMonedaSeleccionada(e.target.value)}
+                      disabled={cargandoTasas}
+                    >
+                      {cargandoTasas
+                        ? <option>Cargando...</option>
+                        : listaMonedas.map((m) => <option key={m} value={m}>{m}</option>)
+                      }
+                    </select>
+                  )}
                   <span className={`stat-crecimiento ${positivo ? 'positivo' : 'negativo'}`}>
                     {positivo ? '▲' : '▼'} {Math.abs(crec)}% vs mes anterior
                   </span>

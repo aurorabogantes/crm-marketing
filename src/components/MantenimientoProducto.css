@@ -9,6 +9,28 @@
   gap: 1.5rem;
 }
 
+/* ===== Selector de moneda ===== */
+.prod-moneda-selector {
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  font-size: 0.85rem;
+  color: #64748b;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.prod-moneda-selector:focus {
+  border-color: #6366f1;
+}
+
+.prod-moneda-selector:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 /* Header */
 .mant-prod-header {
   display: flex;
