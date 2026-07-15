@@ -210,6 +210,22 @@
   text-transform: capitalize;
 }
 
+.btn-cerrar-sesion {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #fca5a5;
+  background: white;
+  color: #ef4444;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-cerrar-sesion:hover {
+  background: #fef2f2;
+}
+
 /* ===== Stats grid ===== */
 .stats-grid {
   display: grid;

@@ -17,12 +17,12 @@ function App() {
   const handleNavegar = (destino) => setPantalla(destino);
 
 
+  if (pantalla === "login") {
+    return <Login onLogin={handleLogin} />;
+  }
+
   return (
     <Layout onNavegar={handleNavegar}>
-
-      {pantalla === "login" && (
-        <Login onLogin={handleLogin} />
-      )}
 
       {pantalla === "dashboard" && (
         <Dashboard onNavegar={handleNavegar} />

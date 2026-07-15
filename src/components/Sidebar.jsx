@@ -5,7 +5,6 @@ const menuItems = [
   { id: "mantenimiento", icono: "👤", etiqueta: "Usuarios" },
   { id: "crear-usuario", icono: "➕", etiqueta: "Crear Usuario" },
   { id: "mantenimiento-producto", icono: "📦", etiqueta: "Productos" },
-  { id: "login", icono: "🔑", etiqueta: "Login" },
 ];
 
 export default function Sidebar({ onNavegar }) {

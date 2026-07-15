@@ -99,6 +99,12 @@ export default function Dashboard({ onNavegar }) {
             <span className="fecha-hoy">
               {new Date().toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
             </span>
+            <button
+              className="btn-cerrar-sesion"
+              onClick={() => onNavegar && onNavegar('login')}
+            >
+              🚪 Cerrar sesión
+            </button>
           </div>
         </header>
 
