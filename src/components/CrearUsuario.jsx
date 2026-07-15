@@ -84,15 +84,10 @@ export default function CrearUsuario({ onGuardar, onCancelar }) {
     <div className="crear-page">
       {/* Header */}
       <div className="crear-header">
-        <div className="crear-header-left">
-          <button className="btn-volver" onClick={onCancelar}>
-            ← Volver
-          </button>
           <div>
             <h1 className="crear-titulo">Crear Usuario</h1>
             <p className="crear-subtitulo">Complete los datos para registrar un nuevo usuario</p>
           </div>
-        </div>
       </div>
 
       {/* Formulario */}

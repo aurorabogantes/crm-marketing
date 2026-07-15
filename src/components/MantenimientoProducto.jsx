@@ -112,12 +112,6 @@ export default function MantenimientoProducto({ onNavegar }) {
       {/* Header */}
       <div className="mant-prod-header">
         <div className="mant-prod-header-left">
-          <button
-            className="btn-volver-mp"
-            onClick={() => onNavegar && onNavegar('dashboard')}
-          >
-            ← Volver
-          </button>
           <div>
             <h1 className="mant-prod-titulo">Mantenimiento</h1>
             <p className="mant-prod-subtitulo">Gestión de productos del catálogo</p>

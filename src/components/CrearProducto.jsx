@@ -83,10 +83,6 @@ export default function CrearProducto({ onGuardar, onCancelar, productoEditar })
     <div className="crear-prod-page">
       {/* Header */}
       <div className="crear-prod-header">
-        <div className="crear-prod-header-left">
-          <button className="btn-volver-prod" onClick={onCancelar}>
-            ← Volver
-          </button>
           <div>
             <h1 className="crear-prod-titulo">
               {modoEdicion ? 'Editar Producto' : 'Crear Producto'}
@@ -96,7 +92,6 @@ export default function CrearProducto({ onGuardar, onCancelar, productoEditar })
                 ? 'Modifique los datos del producto'
                 : 'Complete los datos para registrar un nuevo producto'}
             </p>
-          </div>
         </div>
       </div>
 

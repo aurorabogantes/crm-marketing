@@ -88,57 +88,7 @@ export default function Dashboard({ onNavegar }) {
   };
 
   return (
-    <div className={`dashboard-layout ${menuColapsado ? 'colapsado' : ''}`}>
-      {/* Sidebar */}
-      <aside className="sidebar">
-        <div className="sidebar-header">
-          <div className="sidebar-logo">
-            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="24" cy="24" r="22" fill="white" fillOpacity="0.15" />
-              <path d="M14 18h20M14 24h14M14 30h18" stroke="white" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="34" cy="30" r="5" fill="white" fillOpacity="0.9" />
-              <path d="M32 30l1.5 1.5L36 28" stroke="#6366f1" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
-          {!menuColapsado && <span className="sidebar-title">CRM Marketing</span>}
-        </div>
-
-        <nav className="sidebar-nav">
-          {menuItems.map((item) => (
-            <button
-              key={item.id}
-              className={`nav-item ${seccionActiva === item.id ? 'activo' : ''}`}
-              onClick={() => handleMenu(item.id)}
-            >
-              <span className="nav-icono">{item.icono}</span>
-              {!menuColapsado && <span className="nav-etiqueta">{item.etiqueta}</span>}
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-footer">
-          <div className="usuario-info">
-            <div className="avatar">{usuarioSesion.avatar}</div>
-            {!menuColapsado && (
-              <div className="usuario-detalle">
-                <span className="usuario-nombre">{usuarioSesion.nombre}</span>
-                <span className="usuario-rol">{usuarioSesion.rol}</span>
-              </div>
-            )}
-          </div>
-        </div>
-
-        <button
-          className="btn-colapsar"
-          onClick={() => setMenuColapsado(!menuColapsado)}
-          aria-label="Colapsar menú"
-        >
-          {menuColapsado ? '▶' : '◀'}
-        </button>
-      </aside>
-
-      {/* Contenido principal */}
-      <main className="dashboard-main">
+     <main className="dashboard-main">
         {/* Header */}
         <header className="dashboard-header">
           <div>
@@ -227,6 +177,5 @@ export default function Dashboard({ onNavegar }) {
           </div>
         </section>
       </main>
-    </div>
-  );
+      );
 }
