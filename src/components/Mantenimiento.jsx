@@ -1,13 +1,18 @@
-import { useState } from 'react';
-import { usuariosActuales, usuarioSesion } from '../data/mockData';
+import { useState, useEffect } from 'react';
+import { fetchUsuarios } from '../api';
 import CrearUsuario from './CrearUsuario';
 import './Mantenimiento.css';
 
 export default function Mantenimiento({ onNavegar }) {
-  const [usuarios, setUsuarios] = useState(usuariosActuales);
+  const [usuarios, setUsuarios] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('Todos');
   const [mostrarCrear, setMostrarCrear] = useState(false);
+  const [usuarioSesion, setUsuarioSesion] = useState({ correo: '' });
+
+  useEffect(() => {
+    fetchUsuarios().then((u) => setUsuarios(u)).catch(() => setUsuarios([]));
+  }, []);
 
   const usuariosFiltrados = usuarios.filter((u) => {
     const coincideBusqueda =

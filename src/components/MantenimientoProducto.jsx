@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
-import { productosActuales } from '../data/mockData';
+import { fetchProductos } from '../api';
 import CrearProducto from './CrearProducto';
 import './MantenimientoProducto.css';
 
 export default function MantenimientoProducto({ onNavegar }) {
-  const [productos, setProductos] = useState(productosActuales);
+  const [productos, setProductos] = useState([]);
   const [busqueda, setBusqueda] = useState('');
   const [filtroEstado, setFiltroEstado] = useState('Todos');
   const [filtroCategoria, setFiltroCategoria] = useState('Todas');
@@ -31,6 +31,10 @@ export default function MantenimientoProducto({ onNavegar }) {
         setCargandoTasas(false);
       })
       .catch(() => setCargandoTasas(false));
+  }, []);
+
+  useEffect(() => {
+    fetchProductos().then((p) => setProductos(p)).catch(() => setProductos([]));
   }, []);
 
   const convertirPrecio = (precioUSD) => {

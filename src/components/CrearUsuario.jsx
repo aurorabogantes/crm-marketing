@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { rolesDisponibles } from '../data/mockData';
+import { useState, useEffect } from 'react';
+import { fetchRoles } from '../api';
 import './CrearUsuario.css';
 
 const camposIniciales = {
@@ -23,6 +23,17 @@ export default function CrearUsuario({ onGuardar, onCancelar }) {
     setCampos((prev) => ({ ...prev, [campo]: valor }));
     if (errores[campo]) setErrores((prev) => ({ ...prev, [campo]: '' }));
   };
+
+  const defaultRoles = [
+    { valor: 'administrador', etiqueta: 'Administrador' },
+    { valor: 'vendedor', etiqueta: 'Vendedor' },
+    { valor: 'marketing', etiqueta: 'Marketing' },
+    { valor: 'soporte', etiqueta: 'Soporte' },
+  ];
+  const [roles, setRoles] = useState(defaultRoles);
+  useEffect(() => {
+    fetchRoles().then((r) => setRoles(r)).catch(() => setRoles(defaultRoles));
+  }, []);
 
   const validar = () => {
     const e = {};
@@ -54,7 +65,7 @@ export default function CrearUsuario({ onGuardar, onCancelar }) {
         onGuardar({
           nombre: `${campos.nombre} ${campos.apellido}`,
           correo: campos.correo,
-          rol: rolesDisponibles.find((r) => r.valor === campos.rol)?.etiqueta || campos.rol,
+          rol: roles.find((r) => r.valor === campos.rol)?.etiqueta || campos.rol,
           estado: campos.estado,
         });
       }, 1200);

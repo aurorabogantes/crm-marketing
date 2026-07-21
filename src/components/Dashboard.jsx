@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { estadisticasDashboard, actividadReciente, usuarioSesion } from '../data/mockData';
+import { fetchDashboard } from '../api';
 import './Dashboard.css';
 
 const menuItems = [
@@ -50,7 +50,35 @@ export default function Dashboard({ onNavegar }) {
   const [listaMonedas, setListaMonedas] = useState([]);
   const [monedaSeleccionada, setMonedaSeleccionada] = useState('USD');
   const [cargandoTasas, setCargandoTasas] = useState(true);
-  const stats = estadisticasDashboard;
+  const [stats, setStats] = useState({
+    totalClientes: 0,
+    campanasActivas: 0,
+    casosAbiertos: 0,
+    ventasMes: 0,
+    crecimientoClientes: 0,
+    crecimientoCampanas: 0,
+    crecimientoCasos: 0,
+    crecimientoVentas: 0,
+  });
+  const [actividadReciente, setActividadReciente] = useState([]);
+  const [usuarioSesion, setUsuarioSesion] = useState({ nombre: 'Usuario' });
+
+  useEffect(() => {
+    fetchDashboard().then((d) => {
+      setStats({
+        totalClientes: d.totalClientes || 0,
+        campanasActivas: d.campanasActivas || 0,
+        casosAbiertos: d.casosAbiertos || 0,
+        ventasMes: d.ventasMes || 0,
+        crecimientoClientes: d.crecimientoClientes || 0,
+        crecimientoCampanas: d.crecimientoCampanas || 0,
+        crecimientoCasos: d.crecimientoCasos || 0,
+        crecimientoVentas: d.crecimientoVentas || 0,
+      });
+      setActividadReciente(d.actividadReciente || []);
+      setUsuarioSesion(d.usuarioSesion || { nombre: 'Usuario' });
+    }).catch(() => {});
+  }, []);
 
   const UNIRATE_KEY = 'XL89LFgeWPhfIwgPt0z3KEeZjile4bIebTJajctKWSyJ5UifiP0SZcOrNNJl7JpG';
 

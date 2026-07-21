@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { categoriasDisponibles } from '../data/mockData';
+import { useState, useEffect } from 'react';
+import { fetchCategorias } from '../api';
 import './CrearProducto.css';
 
 const camposIniciales = {
@@ -35,6 +35,12 @@ export default function CrearProducto({ onGuardar, onCancelar, productoEditar })
     if (errores[campo]) setErrores((prev) => ({ ...prev, [campo]: '' }));
   };
 
+  const [categorias, setCategorias] = useState([]);
+
+  useEffect(() => {
+    fetchCategorias().then((c) => setCategorias(c)).catch(() => setCategorias([]));
+  }, []);
+
   const validar = () => {
     const e = {};
     if (!campos.nombre.trim()) e.nombre = 'El nombre es obligatorio.';
@@ -69,8 +75,8 @@ export default function CrearProducto({ onGuardar, onCancelar, productoEditar })
           nombre: campos.nombre.trim(),
           codigo: campos.codigo.trim().toUpperCase(),
           categoria:
-            categoriasDisponibles.find((c) => c.valor === campos.categoria)?.etiqueta ||
-            campos.categoria,
+              categorias.find((c) => c.valor === campos.categoria)?.etiqueta ||
+              campos.categoria,
           precio: parseFloat(campos.precio),
           stock: parseInt(campos.stock, 10),
           estado: campos.estado,
@@ -148,7 +154,7 @@ export default function CrearProducto({ onGuardar, onCancelar, productoEditar })
                     className={errores.categoria ? 'prod-input-error' : ''}
                   >
                     <option value="">Seleccionar categoría</option>
-                    {categoriasDisponibles.map((c) => (
+                    {categorias.map((c) => (
                       <option key={c.valor} value={c.valor}>
                         {c.etiqueta}
                       </option>

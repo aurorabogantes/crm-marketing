@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { usuariosActuales } from '../data/mockData';
+import { login } from '../api';
 import './Login.css';
 
 export default function Login({ onLogin }) {
@@ -25,24 +25,15 @@ export default function Login({ onLogin }) {
     }
 
     setCargando(true);
-
-    // Aquí se conectará con el backend / API
-    // Ejemplo: POST /api/auth/login { correo, contrasena }
-    setTimeout(() => {
-      setCargando(false);
-      const usuario = usuariosActuales.find(
-        (u) => u.correo === correo && u.contrasena === contrasena
-      );
-      if (usuario) {
-        if (usuario.estado === 'Inactivo') {
-          setError('Tu cuenta está desactivada. Contacta al administrador.');
-        } else if (onLogin) {
-          onLogin();
-        }
-      } else {
-        setError('Usuario y/o contraseña incorrecta.');
-      }
-    }, 1500);
+    login(correo, contrasena)
+      .then((u) => {
+        setCargando(false);
+        if (onLogin) onLogin(u);
+      })
+      .catch((err) => {
+        setCargando(false);
+        setError(err.message || 'Usuario y/o contraseña incorrecta.');
+      });
   };
 
   return (
